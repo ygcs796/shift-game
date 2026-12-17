@@ -158,7 +158,7 @@ size = Vector2(27.125, 16.5)
 size = Vector2(44.125, 16.5)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_m3krp"]
-size = Vector2(64.5625, 128.25)
+size = Vector2(64.5625, 129)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1l7po"]
 size = Vector2(270.28125, 27.25)
@@ -359,7 +359,7 @@ position = Vector2(-154.0625, 104)
 shape = SubResource("RectangleShape2D_n0iyq")
 
 [node name="CollisionShape2D10" type="CollisionShape2D" parent="StaticBody2D" unique_id=385070658]
-position = Vector2(-80.28125, -31.875)
+position = Vector2(-80.28125, -31.5)
 shape = SubResource("RectangleShape2D_m3krp")
 
 [node name="CollisionShape2D27" type="CollisionShape2D" parent="StaticBody2D" unique_id=1222875125]
@@ -559,12 +559,6 @@ offset_left = 241.0
 offset_top = 128.0
 offset_right = 281.0
 offset_bottom = 151.0
-
-[node name="Pausa" parent="HUD" unique_id=531544732]
-offset_left = 55.0
-offset_top = 20.0
-offset_right = 55.0
-offset_bottom = 20.0
 
 [node name="killzone2" parent="." unique_id=1697052266 instance=ExtResource("14_86m4a")]
 position = Vector2(-248, 217)

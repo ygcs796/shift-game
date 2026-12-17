@@ -32,7 +32,7 @@ var qtde_chaves: int = 0
 var can_shift = true
 var coyote_frames = 6 # colocando 6 frames inicialmente 
 var in_coyote = false # Diz se o player está no coyote time ou não
-var last_frame_floor = false # no último frame, o personagem estava no chão?
+var last_on_surface = false # no último frame, o personagem estava no chão?
 
 func _ready():
 	$CoyoteTimer.wait_time = coyote_frames / 60.0
@@ -46,6 +46,8 @@ func _unhandled_input(event):
 func _swap():
 	cooldown_shift.start()
 	can_shift=false
+	_end_coyote()
+	last_on_surface = false
 	if state == State.GROUND:
 		state = State.CEILING
 	else:
@@ -83,15 +85,11 @@ func _physics_process(delta):
 		on_surface = is_on_ceiling()
 		jump_dir = 1.0   # pula pra baixo
 	
-	# verificação do Coyote Time
-	if !is_on_floor() and last_frame_floor and !jumping:
-		in_coyote = true
-		$CoyoteTimer.start()
-	
 	# pulo
 	if Input.is_action_just_pressed("ui_accept") and (on_surface or in_coyote):
 		velocity.y = JUMP_VELOCITY * jump_dir
 		jumping = true
+		_end_coyote()
 	
 	# andar horizontalmente
 	var dir = Input.get_axis("ui_left", "ui_right")
@@ -105,10 +103,21 @@ func _physics_process(delta):
 
 	move_and_slide()
 	
-	last_frame_floor = is_on_floor()
+	# verificação do Coyote Time
+	on_surface = is_on_floor() if state == State.GROUND else is_on_ceiling()
+	if not on_surface and last_on_surface and not jumping:
+		in_coyote = true
+		$CoyoteTimer.start()
+	elif on_surface:
+		_end_coyote()
+	last_on_surface = on_surface	
 	
 	var animacao = animacao_lumina if state==State.GROUND else animacao_umbra
 	_update_animation(animacao)
+	
+func _end_coyote():
+	in_coyote = false
+	$CoyoteTimer.stop()
 
 func _update_animation(animated_sprite: AnimatedSprite2D):
 	if velocity.x > 0:
