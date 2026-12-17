@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://c2qdnaq4veyy5" path="res://assets/fundo do paralax.png" id="1_6jc1v"]
 [ext_resource type="Texture2D" uid="uid://cyos3sbfcyaif" path="res://assets/meio do paralax.png" id="2_bk5ko"]
-[ext_resource type="Texture2D" uid="uid://cqyoeq46jc46s" path="res://assets/frente do paralax preta.png" id="3_bo4bp"]
+[ext_resource type="Texture2D" uid="uid://ve7gsgmk56ns" path="res://assets/frente do paralax preta.png" id="3_bo4bp"]
 [ext_resource type="PackedScene" uid="uid://628fsmx80kdj" path="res://elementos/player.tscn" id="4_wiw1e"]
 [ext_resource type="Texture2D" uid="uid://clsxvajdpmwvw" path="res://assets/tilesets.png" id="5_idtjn"]
 

@@ -30,8 +30,12 @@ signal tomou_dano
 signal state_changed(new_state)
 var qtde_chaves: int = 0
 var can_shift = true
+var coyote_frames = 6 # colocando 6 frames inicialmente 
+var in_coyote = false # Diz se o player está no coyote time ou não
+var last_frame_floor = false # no último frame, o personagem estava no chão?
 
 func _ready():
+	$CoyoteTimer.wait_time = coyote_frames / 60.0
 	animacao_umbra.flip_v = true
 	_apply_state()
 
@@ -61,8 +65,8 @@ func _apply_state():
 	state_changed.emit(state)
 
 func _physics_process(delta):
-	print(velocity.y)
 	var on_surface: bool
+	var jumping: bool = false
 	var jump_dir: float
 
 	# Aplica knockback se houver
@@ -78,10 +82,18 @@ func _physics_process(delta):
 		velocity.y -= gravity * delta  # gravidade invertida
 		on_surface = is_on_ceiling()
 		jump_dir = 1.0   # pula pra baixo
-
-	if Input.is_action_just_pressed("ui_accept") and on_surface:
+	
+	# verificação do Coyote Time
+	if !is_on_floor() and last_frame_floor and !jumping:
+		in_coyote = true
+		$CoyoteTimer.start()
+	
+	# pulo
+	if Input.is_action_just_pressed("ui_accept") and (on_surface or in_coyote):
 		velocity.y = JUMP_VELOCITY * jump_dir
-
+		jumping = true
+	
+	# andar horizontalmente
 	var dir = Input.get_axis("ui_left", "ui_right")
 	velocity.x = dir * SPEED
 	
@@ -91,8 +103,9 @@ func _physics_process(delta):
 	elif velocity.y > max_fall_speed:
 		velocity.y = max_fall_speed
 
-
 	move_and_slide()
+	
+	last_frame_floor = is_on_floor()
 	
 	var animacao = animacao_lumina if state==State.GROUND else animacao_umbra
 	_update_animation(animacao)
@@ -132,3 +145,8 @@ func take_damage(normal: Vector2):
 
 func _on_cooldown_shift_timeout() -> void:
 	can_shift = true
+
+
+func _on_coyote_timer_timeout() -> void:
+	print("Coyote")
+	in_coyote = false

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://g12rg1fxw8dy"]
 
-[ext_resource type="Script" uid="uid://f27nihb11cvt" path="res://cenarios/ui/vida.gd" id="1_v7pdo"]
+[ext_resource type="Script" uid="uid://b5q5xh7gsm240" path="res://cenarios/ui/vida.gd" id="1_v7pdo"]
 
 [node name="vida" type="HBoxContainer" unique_id=1109286178 node_paths=PackedStringArray("vida")]
 custom_minimum_size = Vector2(100, 0)

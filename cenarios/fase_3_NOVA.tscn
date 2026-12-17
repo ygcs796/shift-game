@@ -14,7 +14,6 @@
 [ext_resource type="PackedScene" uid="uid://g12rg1fxw8dy" path="res://cenarios/ui/vida.tscn" id="11_86m4a"]
 [ext_resource type="Texture2D" uid="uid://cdb07vgsn3mmk" path="res://assets/chave.png" id="13_86m4a"]
 [ext_resource type="PackedScene" uid="uid://5g7ak0p5ywj4" path="res://cenarios/killzone.tscn" id="14_86m4a"]
-[ext_resource type="PackedScene" uid="uid://158ri8hu5hpi" path="res://cenarios/ui/pausa.tscn" id="14_otxpl"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_l76ga"]
 texture = ExtResource("4_pexv8")
@@ -561,7 +560,7 @@ offset_top = 128.0
 offset_right = 281.0
 offset_bottom = 151.0
 
-[node name="Pausa" parent="HUD" unique_id=531544732 instance=ExtResource("14_otxpl")]
+[node name="Pausa" parent="HUD" unique_id=531544732]
 offset_left = 55.0
 offset_top = 20.0
 offset_right = 55.0
@@ -571,6 +570,10 @@ offset_bottom = 20.0
 position = Vector2(-248, 217)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="killzone2" unique_id=37583383]
+shape = SubResource("RectangleShape2D_otxpl")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="killzone2" unique_id=1051613061]
+position = Vector2(-141, -373)
 shape = SubResource("RectangleShape2D_otxpl")
 
 [node name="killzone3" parent="." unique_id=562901910 instance=ExtResource("14_86m4a")]

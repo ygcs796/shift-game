@@ -273,4 +273,8 @@ shape = SubResource("RectangleShape2D_a7ywf")
 wait_time = 2.0
 one_shot = true
 
+[node name="CoyoteTimer" type="Timer" parent="." unique_id=2040973216]
+one_shot = true
+
 [connection signal="timeout" from="cooldown_shift" to="." method="_on_cooldown_shift_timeout"]
+[connection signal="timeout" from="CoyoteTimer" to="." method="_on_coyote_timer_timeout"]
