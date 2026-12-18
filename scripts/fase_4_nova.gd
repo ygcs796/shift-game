@@ -7,25 +7,22 @@ extends Node2D
 @onready var simbolo_chave_lumina: TextureRect = $HUD/simbolo_chave_lumina
 @onready var simbolo_chave_umbra: TextureRect = $HUD/simbolo_chave_umbra
 @onready var simbolo_chave_completa: TextureRect = $HUD/simbolo_chave_completa
-@onready var label_cooldown_shift: Label = $HUD/cooldownShift
+@onready var label_flip_counter: Label = $HUD/flipCounter
 
 
 var porta_aberta: bool # variável que muda o valor quando o jogador pega 2 chaves
 var pode_avancar: bool = false
-var update_cooldown_label = false
+var update_flip_counter = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	player.health = 3
 	player.qtde_chaves = 0
+	player.flips_changed.connect(_on_flips_changed)
+	_on_flips_changed(player.flips_left)
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	if update_cooldown_label:
-		if is_node_ready():
-			label_cooldown_shift.text = "%.1f" % player.get_node("cooldown_shift").time_left
-
-
+func _on_flips_changed(flips: int):
+	label_flip_counter.text = "Flips: %d" % flips
 
 func _on_porta_chegou_na_porta() -> void:
 	if player.qtde_chaves < 2:
@@ -73,11 +70,6 @@ func _on_player_tomou_dano() -> void:
 		# Antes de abrir a tela de morte
 		Global.cena_anterior = get_tree().current_scene.scene_file_path
 		get_tree().change_scene_to_file("res://cenarios/game_over.tscn")
-
-func _on_player_state_changed(new_state: Variant) -> void:
-	#cenario1.visible = (new_state == 0) #qnd adicionar os 2 tilemaps botar aqui
-	#cenario2.visible = (new_state == 1)
-	update_cooldown_label = true
 	
 func _on_dialogo_dialog_finished() -> void: 
 	# essa função só vai ser usada para passar de fase

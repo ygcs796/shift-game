@@ -6,20 +6,28 @@ extends CharacterBody2D
 @onready var skin_ceiling = $SkinCeiling
 @onready var animacao_lumina = $animacao_lumina
 @onready var animacao_umbra = $animacao_umbra
-@onready var cooldown_shift: Timer = $cooldown_shift
 
 # costantes
 const SPEED = 140.0
 const JUMP_VELOCITY = 300.0
-const KNOCKBACK_FORCE = 300.0
+const KNOCKBACK_FORCE = 450.0
 const MAX_HEALTH = 3
 const LAYER_DEFAULT  = 1  # porta e outros objetos globais
 const LAYER_CENARIO1 = 2
 const LAYER_CENARIO2 = 4
+const MAX_FLIPS = 2
+const ACCELERATION = 900 #	px/s², testando o valor
+const FRICTION = 400 # px/s², vai parar em 0,23seg, vou testar esse valor	
 
 @export var max_fall_speed = 300.0
 
 # variáveis que vou usar no meu script
+var flips_left: int = MAX_FLIPS: # a cada atribuição, caso o valor mude, mande um sinal
+	set(value):
+		if value == flips_left:
+			return
+		flips_left = value
+		flips_changed.emit(flips_left)
 enum State { GROUND, CEILING }
 var state: State = State.GROUND
 @export var health: int = MAX_HEALTH
@@ -28,6 +36,7 @@ var is_invincible: bool = false
 var gravity: float = ProjectSettings.get_setting("physics/2d/default_gravity")
 signal tomou_dano
 signal state_changed(new_state)
+signal flips_changed(flips: int)
 var qtde_chaves: int = 0
 var can_shift = true
 var coyote_frames = 6 # colocando 6 frames inicialmente 
@@ -40,18 +49,14 @@ func _ready():
 	_apply_state()
 
 func _unhandled_input(event):
-	if event.is_action_pressed("swap") and can_shift: # swap acontecendo no pulo
+	if event.is_action_pressed("swap") and flips_left > 0: # swap acontecendo no pulo
 		_swap()
 
 func _swap():
-	cooldown_shift.start()
-	can_shift=false
+	flips_left -= 1
 	_end_coyote()
 	last_on_surface = false
-	if state == State.GROUND:
-		state = State.CEILING
-	else:
-		state = State.GROUND
+	state = State.CEILING if state == State.GROUND else State.GROUND
 	_apply_state()
 
 func _apply_state():
@@ -93,7 +98,13 @@ func _physics_process(delta):
 	
 	# andar horizontalmente
 	var dir = Input.get_axis("ui_left", "ui_right")
-	velocity.x = dir * SPEED
+	if dir != 0:
+		var rate = ACCELERATION
+		if sign(dir) != sign(velocity.x) and velocity.x != 0:
+			rate = FRICTION * 2.0
+		velocity.x = move_toward(velocity.x, dir * SPEED, rate * delta)
+	else:
+		velocity.x = move_toward(velocity.x, 0.0, FRICTION * delta)
 	
 	if jump_dir==-1: # não sei qual é o check do umbra mas vamos fingir que é assim
 		if velocity.y < -max_fall_speed:
@@ -110,6 +121,10 @@ func _physics_process(delta):
 		$CoyoteTimer.start()
 	elif on_surface:
 		_end_coyote()
+	
+	if on_surface:
+		flips_left = MAX_FLIPS # resetando quantidade de flips	
+	
 	last_on_surface = on_surface	
 	
 	var animacao = animacao_lumina if state==State.GROUND else animacao_umbra
@@ -147,14 +162,9 @@ func take_damage(normal: Vector2):
 	var tween = create_tween().set_loops(4)
 	tween.tween_property(self, "modulate:a", 0.2, 0.1)
 	tween.tween_property(self, "modulate:a", 1.0, 0.1)
-	await get_tree().create_timer(1.0).timeout
+	await get_tree().create_timer(0.5).timeout
 	is_invincible = false
 	modulate.a = 1.0
-
-
-func _on_cooldown_shift_timeout() -> void:
-	can_shift = true
-
 
 func _on_coyote_timer_timeout() -> void:
 	print("Coyote")

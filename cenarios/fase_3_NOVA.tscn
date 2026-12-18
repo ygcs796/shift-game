@@ -554,11 +554,16 @@ texture = SubResource("AtlasTexture_o22t1")
 stretch_mode = 5
 metadata/_edit_use_anchors_ = true
 
-[node name="cooldownShift" type="Label" parent="HUD" unique_id=1405156624]
-offset_left = 241.0
-offset_top = 128.0
-offset_right = 281.0
-offset_bottom = 151.0
+[node name="flipCounter" type="Label" parent="HUD" unique_id=761375130]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -40.0
+offset_top = -23.0
+grow_horizontal = 0
+grow_vertical = 0
 
 [node name="killzone2" parent="." unique_id=1697052266 instance=ExtResource("14_86m4a")]
 position = Vector2(-248, 217)

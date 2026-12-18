@@ -269,12 +269,7 @@ frame_progress = 0.4526401
 position = Vector2(0, 1.5)
 shape = SubResource("RectangleShape2D_a7ywf")
 
-[node name="cooldown_shift" type="Timer" parent="." unique_id=87247507]
-wait_time = 2.0
-one_shot = true
-
 [node name="CoyoteTimer" type="Timer" parent="." unique_id=2040973216]
 one_shot = true
 
-[connection signal="timeout" from="cooldown_shift" to="." method="_on_cooldown_shift_timeout"]
 [connection signal="timeout" from="CoyoteTimer" to="." method="_on_coyote_timer_timeout"]

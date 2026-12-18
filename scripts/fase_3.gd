@@ -7,7 +7,7 @@ extends Node2D
 @onready var simbolo_chave_lumina: TextureRect = $HUD/simbolo_chave_lumina
 @onready var simbolo_chave_umbra: TextureRect = $HUD/simbolo_chave_umbra
 @onready var simbolo_chave_completa: TextureRect = $HUD/simbolo_chave_completa
-@onready var label_cooldown_shift: Label = $HUD/cooldownShift
+@onready var label_flips_counter: Label = $HUD/flipCounter
 
 
 
@@ -19,13 +19,11 @@ var update_cooldown_label = false
 func _ready() -> void:
 	player.health = 3
 	player.qtde_chaves = 0
+	player.flips_changed.connect(_on_flips_changed)
+	_on_flips_changed(player.flips_left)
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	if update_cooldown_label:
-		if is_node_ready():
-			label_cooldown_shift.text = "%.1f" % player.get_node("cooldown_shift").time_left
-
+func _on_flips_changed(flips:int):
+	label_flips_counter.text = "Flips: %d" % flips
 
 func _on_porta_chegou_na_porta() -> void:
 	if player.qtde_chaves < 2:
