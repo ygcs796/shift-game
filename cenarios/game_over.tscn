@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://bf400n3bwihgl" path="res://scripts/game_over.gd" id="1_f8ys0"]
 [ext_resource type="Texture2D" uid="uid://cn2jrmeihcajw" path="res://assets/painel_inicial_da_historia.png" id="2_fudm2"]
 [ext_resource type="Texture2D" uid="uid://8ya8kholneuc" path="res://assets/caixa_de_dialogos_do_shift.png" id="3_b25vi"]
-[ext_resource type="FontFile" uid="uid://dhot6sworwsob" path="res://fontes/EnchantedSword.ttf" id="4_8kqf6"]
+[ext_resource type="FontFile" uid="uid://cc8hvo5f5jh1j" path="res://fontes/Pixelbasel.ttf" id="4_f8ys0"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ug6mg"]
 texture = ExtResource("3_b25vi")
@@ -180,7 +180,7 @@ texture = ExtResource("3_b25vi")
 sources/0 = SubResource("TileSetAtlasSource_ug6mg")
 
 [sub_resource type="LabelSettings" id="LabelSettings_6tptc"]
-font = ExtResource("4_8kqf6")
+font = ExtResource("4_f8ys0")
 font_size = 24
 
 [node name="GameOver" type="CanvasLayer" unique_id=920110975]
@@ -228,7 +228,7 @@ vertical_alignment = 1
 
 [node name="NarrationText" type="RichTextLabel" parent="InstructionBox/MarginContainer/VBoxContainer" unique_id=116155854]
 layout_mode = 2
-theme_override_fonts/normal_font = ExtResource("4_8kqf6")
+theme_override_fonts/normal_font = ExtResource("4_f8ys0")
 theme_override_font_sizes/normal_font_size = 12
 theme_override_font_sizes/bold_font_size = 10
 theme_override_font_sizes/bold_italics_font_size = 10

@@ -9,7 +9,7 @@ extends Node2D
 @onready var simbolo_chave_completa: TextureRect = $HUD/simbolo_chave_completa
 @onready var tile_map_layer_2: TileMapLayer = $TileMapLayer2
 @onready var tile_map_layer: TileMapLayer = $TileMapLayer
-@onready var label_cooldown_shift: Label = $HUD/cooldownShift
+@onready var label_flips_counter: Label = $HUD/flipCounter
 
 
 var porta_aberta: bool # variável que muda o valor quando o jogador pega 2 chaves
@@ -20,13 +20,11 @@ var update_cooldown_label = false
 func _ready() -> void:
 	player.health = 3
 	player.qtde_chaves = 0
+	player.flips_changed.connect(_on_flips_changed)
+	_on_flips_changed(player.flips_left)
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	if update_cooldown_label:
-		if is_node_ready():
-			label_cooldown_shift.text = "%.1f" % player.get_node("cooldown_shift").time_left
-			
+func _on_flips_changed(flips:int):
+	label_flips_counter.text = "Flips: %d" % flips
 
 func _on_porta_chegou_na_porta() -> void:
 	print("b")

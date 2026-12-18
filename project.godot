@@ -13,7 +13,7 @@ config_version=5
 config/name="jogo-gamejam-djuff"
 run/main_scene="uid://cu0y35duyqqh6"
 config/features=PackedStringArray("4.8", "Mobile")
-config/icon="res://icon.svg"
+config/icon="uid://drxl6f2031imc"
 run/size/mode=0
 
 [autoload]

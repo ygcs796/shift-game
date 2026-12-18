@@ -13,7 +13,6 @@
 [ext_resource type="PackedScene" uid="uid://by1u6n52ihwbr" path="res://elementos/dialogo.tscn" id="9_wqvnf"]
 [ext_resource type="PackedScene" uid="uid://g12rg1fxw8dy" path="res://cenarios/ui/vida.tscn" id="11_rfihv"]
 [ext_resource type="Texture2D" uid="uid://cdb07vgsn3mmk" path="res://assets/chave.png" id="13_rfihv"]
-[ext_resource type="PackedScene" uid="uid://158ri8hu5hpi" path="res://cenarios/ui/pausa.tscn" id="14_om6b3"]
 [ext_resource type="PackedScene" uid="uid://5g7ak0p5ywj4" path="res://cenarios/killzone.tscn" id="14_rfihv"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_tntr8"]
@@ -234,6 +233,9 @@ atlas = ExtResource("13_rfihv")
 region = Rect2(1, 0, 13, 26)
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_om6b3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_otxpl"]
+size = Vector2(465, 83)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ry7xg"]
 size = Vector2(346.5, 54)
@@ -666,13 +668,18 @@ texture = SubResource("AtlasTexture_50ymx")
 stretch_mode = 5
 metadata/_edit_use_anchors_ = true
 
-[node name="cooldownShift" type="Label" parent="HUD" unique_id=531877401]
-offset_left = 241.0
-offset_top = 128.0
-offset_right = 281.0
-offset_bottom = 151.0
+[node name="flipCounter" type="Label" parent="HUD" unique_id=918827543]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -40.0
+offset_top = -23.0
+grow_horizontal = 0
+grow_vertical = 0
 
-[node name="Pausa" parent="HUD" unique_id=531544732 instance=ExtResource("14_om6b3")]
+[node name="Pausa" parent="HUD" unique_id=531544732]
 offset_left = 55.0
 offset_top = 20.0
 offset_right = 55.0
@@ -683,6 +690,10 @@ position = Vector2(149, 187)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="killzone" unique_id=170585895]
 shape = SubResource("WorldBoundaryShape2D_om6b3")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="killzone" unique_id=1342635801]
+position = Vector2(-53.5, -338.5)
+shape = SubResource("RectangleShape2D_otxpl")
 
 [node name="killzone2" parent="." unique_id=1370968139 instance=ExtResource("14_rfihv")]
 position = Vector2(1058, 44)

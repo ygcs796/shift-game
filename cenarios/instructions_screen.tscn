@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://b0d5goyh3ma71" path="res://scripts/instructions_screen.gd" id="1_xa001"]
 [ext_resource type="Texture2D" uid="uid://8ya8kholneuc" path="res://assets/caixa_de_dialogos_do_shift.png" id="2_j0e07"]
 [ext_resource type="Texture2D" uid="uid://cn2jrmeihcajw" path="res://assets/painel_inicial_da_historia.png" id="2_x8glr"]
-[ext_resource type="FontFile" uid="uid://dhot6sworwsob" path="res://fontes/EnchantedSword.ttf" id="3_x8glr"]
+[ext_resource type="FontFile" uid="uid://cc8hvo5f5jh1j" path="res://fontes/Pixelbasel.ttf" id="4_4qqpw"]
 [ext_resource type="Texture2D" uid="uid://5cgkf2myljda" path="res://assets/pulo_do_sol.png" id="5_4qqpw"]
 [ext_resource type="Texture2D" uid="uid://bso6ahwkf64e4" path="res://assets/animacao_andando_sol.png" id="5_x8glr"]
 [ext_resource type="Texture2D" uid="uid://dincrdkal3dfs" path="res://assets/pulo_da_lua.png" id="6_76dr5"]
@@ -183,7 +183,7 @@ texture = ExtResource("2_j0e07")
 sources/0 = SubResource("TileSetAtlasSource_ug6mg")
 
 [sub_resource type="LabelSettings" id="LabelSettings_6tptc"]
-font = ExtResource("3_x8glr")
+font = ExtResource("4_4qqpw")
 font_size = 24
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6nh78"]
@@ -426,7 +426,7 @@ vertical_alignment = 1
 
 [node name="NarrationText" type="RichTextLabel" parent="InstructionBox/MarginContainer/VBoxContainer" unique_id=116155854]
 layout_mode = 2
-theme_override_fonts/normal_font = ExtResource("3_x8glr")
+theme_override_fonts/normal_font = ExtResource("4_4qqpw")
 theme_override_font_sizes/normal_font_size = 10
 theme_override_font_sizes/bold_font_size = 10
 theme_override_font_sizes/bold_italics_font_size = 10
@@ -447,19 +447,19 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="walk" type="AnimatedSprite2D" parent="." unique_id=465315581]
-position = Vector2(144, 60)
+position = Vector2(144, 63)
 sprite_frames = SubResource("SpriteFrames_j0e07")
 animation = &"walk"
 autoplay = "walk"
 
 [node name="jump" type="AnimatedSprite2D" parent="." unique_id=1295524994]
-position = Vector2(144, 90)
+position = Vector2(144, 94)
 sprite_frames = SubResource("SpriteFrames_j0e07")
 animation = &"jump"
 autoplay = "jump"
 
 [node name="teleport" type="AnimatedSprite2D" parent="." unique_id=1683828797]
-position = Vector2(144, 120)
+position = Vector2(144, 124)
 sprite_frames = SubResource("SpriteFrames_j0e07")
 animation = &"walk"
 autoplay = "teleport"
