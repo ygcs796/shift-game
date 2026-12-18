@@ -7,6 +7,8 @@
 *.exe
 *.pck
 *.x86_64
+index/
+exe/
 
 # arquivos desnecessários
 *.zip
