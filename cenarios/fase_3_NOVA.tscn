@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://g12rg1fxw8dy" path="res://cenarios/ui/vida.tscn" id="11_86m4a"]
 [ext_resource type="Texture2D" uid="uid://cdb07vgsn3mmk" path="res://assets/chave.png" id="13_86m4a"]
 [ext_resource type="PackedScene" uid="uid://5g7ak0p5ywj4" path="res://cenarios/killzone.tscn" id="14_86m4a"]
+[ext_resource type="FontFile" uid="uid://cc8hvo5f5jh1j" path="res://fontes/Pixelbasel.ttf" id="14_otxpl"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_l76ga"]
 texture = ExtResource("4_pexv8")
@@ -143,7 +144,7 @@ size = Vector2(16.5, 32.5)
 size = Vector2(16.5, 32.25)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7p6ij"]
-size = Vector2(15.25, 240.25)
+size = Vector2(15.25, 242.25)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_l76ga"]
 size = Vector2(16.5, 238.125)
@@ -219,6 +220,12 @@ region = Rect2(27, 0, 6, 26)
 [sub_resource type="AtlasTexture" id="AtlasTexture_o22t1"]
 atlas = ExtResource("13_86m4a")
 region = Rect2(1, 0, 13, 26)
+
+[sub_resource type="LabelSettings" id="LabelSettings_otxpl"]
+font = ExtResource("14_otxpl")
+
+[sub_resource type="LabelSettings" id="LabelSettings_om6b3"]
+font = ExtResource("14_otxpl")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_otxpl"]
 size = Vector2(553.25, 54)
@@ -331,7 +338,7 @@ position = Vector2(-361, 111.875)
 shape = SubResource("RectangleShape2D_52ws1")
 
 [node name="CollisionShape2D28" type="CollisionShape2D" parent="StaticBody2D" unique_id=243627813]
-position = Vector2(-633.625, -8.875)
+position = Vector2(-633.625, -9.875)
 shape = SubResource("RectangleShape2D_7p6ij")
 
 [node name="CollisionShape2D29" type="CollisionShape2D" parent="StaticBody2D" unique_id=2087281440]
@@ -564,6 +571,18 @@ offset_left = -40.0
 offset_top = -23.0
 grow_horizontal = 0
 grow_vertical = 0
+label_settings = SubResource("LabelSettings_otxpl")
+
+[node name="label_fase" type="Label" parent="HUD" unique_id=1125007276]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -35.5
+offset_right = 35.5
+offset_bottom = 23.0
+grow_horizontal = 2
+text = "Fase 3 - 4"
+label_settings = SubResource("LabelSettings_om6b3")
 
 [node name="killzone2" parent="." unique_id=1697052266 instance=ExtResource("14_86m4a")]
 position = Vector2(-248, 217)

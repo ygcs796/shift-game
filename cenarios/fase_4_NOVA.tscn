@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://by1u6n52ihwbr" path="res://elementos/dialogo.tscn" id="10_017vc"]
 [ext_resource type="PackedScene" uid="uid://g12rg1fxw8dy" path="res://cenarios/ui/vida.tscn" id="11_q14k5"]
 [ext_resource type="Texture2D" uid="uid://cdb07vgsn3mmk" path="res://assets/chave.png" id="12_eqehk"]
+[ext_resource type="FontFile" uid="uid://cc8hvo5f5jh1j" path="res://fontes/Pixelbasel.ttf" id="14_fnocy"]
 [ext_resource type="PackedScene" uid="uid://5g7ak0p5ywj4" path="res://cenarios/killzone.tscn" id="14_q14k5"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_vqfqd"]
@@ -330,6 +331,12 @@ region = Rect2(27, 0, 6, 26)
 [sub_resource type="AtlasTexture" id="AtlasTexture_tlhy2"]
 atlas = ExtResource("12_eqehk")
 region = Rect2(1, 0, 13, 26)
+
+[sub_resource type="LabelSettings" id="LabelSettings_otxpl"]
+font = ExtResource("14_fnocy")
+
+[sub_resource type="LabelSettings" id="LabelSettings_4641i"]
+font = ExtResource("14_fnocy")
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_86m4a"]
 
@@ -774,6 +781,18 @@ offset_left = -40.0
 offset_top = -23.0
 grow_horizontal = 0
 grow_vertical = 0
+label_settings = SubResource("LabelSettings_otxpl")
+
+[node name="label_fase" type="Label" parent="HUD" unique_id=2050296784]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -28.0
+offset_right = 28.0
+offset_bottom = 23.0
+grow_horizontal = 2
+text = "Fase 4 - 4"
+label_settings = SubResource("LabelSettings_4641i")
 
 [node name="killzone4" parent="." unique_id=1697052266 instance=ExtResource("14_q14k5")]
 position = Vector2(22, 128)

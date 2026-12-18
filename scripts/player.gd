@@ -10,7 +10,7 @@ extends CharacterBody2D
 # costantes
 const SPEED = 140.0
 const JUMP_VELOCITY = 300.0
-const KNOCKBACK_FORCE = 450.0
+const KNOCKBACK_FORCE = 300.0
 const MAX_HEALTH = 3
 const LAYER_DEFAULT  = 1  # porta e outros objetos globais
 const LAYER_CENARIO1 = 2
@@ -162,7 +162,7 @@ func take_damage(normal: Vector2):
 	var tween = create_tween().set_loops(4)
 	tween.tween_property(self, "modulate:a", 0.2, 0.1)
 	tween.tween_property(self, "modulate:a", 1.0, 0.1)
-	await get_tree().create_timer(0.5).timeout
+	await get_tree().create_timer(0.4).timeout
 	is_invincible = false
 	modulate.a = 1.0
 

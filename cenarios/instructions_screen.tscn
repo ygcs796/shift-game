@@ -433,7 +433,7 @@ theme_override_font_sizes/bold_italics_font_size = 10
 theme_override_font_sizes/italics_font_size = 10
 theme_override_font_sizes/mono_font_size = 10
 bbcode_enabled = true
-text = "← → para andar
+text = "A-D ou Setas para andar
 
 
 Espaço para Pular
@@ -447,19 +447,19 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="walk" type="AnimatedSprite2D" parent="." unique_id=465315581]
-position = Vector2(144, 63)
+position = Vector2(144, 60)
 sprite_frames = SubResource("SpriteFrames_j0e07")
 animation = &"walk"
 autoplay = "walk"
 
 [node name="jump" type="AnimatedSprite2D" parent="." unique_id=1295524994]
-position = Vector2(144, 94)
+position = Vector2(144, 89)
 sprite_frames = SubResource("SpriteFrames_j0e07")
 animation = &"jump"
 autoplay = "jump"
 
 [node name="teleport" type="AnimatedSprite2D" parent="." unique_id=1683828797]
-position = Vector2(144, 124)
+position = Vector2(144, 120)
 sprite_frames = SubResource("SpriteFrames_j0e07")
 animation = &"walk"
 autoplay = "teleport"
